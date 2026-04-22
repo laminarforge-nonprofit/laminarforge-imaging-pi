@@ -1,0 +1,28 @@
+---
+- name: Check if tailscale is already installed
+  ansible.builtin.stat:
+    path: /usr/bin/tailscale
+  register: tailscale_binary
+
+- name: Install tailscale
+  ansible.builtin.shell: curl -fsSL https://tailscale.com/install.sh | sh
+  args:
+    creates: /usr/bin/tailscale
+  when: not tailscale_binary.stat.exists
+
+- name: Check tailscale status
+  ansible.builtin.command: tailscale status --json
+  register: ts_status
+  changed_when: false
+  failed_when: false
+
+- name: Join tailnet
+  ansible.builtin.command: >
+    tailscale up
+    --authkey={{ tailscale_auth_key }}
+    --hostname={{ lf_hostname_prefix }}-{{ ansible_hostname }}
+    --ssh
+    --accept-routes
+  when:
+    - tailscale_auth_key | length > 0
+    - ts_status.rc != 0 or '"BackendState": "NeedsLogin"' in ts_status.stdout

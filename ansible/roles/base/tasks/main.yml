@@ -1,0 +1,43 @@
+---
+- name: Install apt packages
+  ansible.builtin.apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+      - python3-libcamera
+      - python3-picamera2
+      - libcamera-apps
+      - libcamera-dev
+      - git
+      - curl
+      - jq
+      - unattended-upgrades
+      - apt-listchanges
+      - build-essential
+      - pkg-config
+      - libopenjp2-7
+      - libtiff6
+      - ca-certificates
+      - gnupg
+      - v4l-utils
+      - sqlite3
+    state: present
+    update_cache: true
+
+- name: Enable unattended security upgrades
+  ansible.builtin.command: dpkg-reconfigure -f noninteractive unattended-upgrades
+  changed_when: false
+
+- name: Create laminarforge directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ lf_user }}"
+    group: "{{ lf_user }}"
+    mode: "0755"
+  loop:
+    - "{{ lf_config_dir }}"
+    - "{{ lf_data_dir }}"
+    - "{{ lf_data_dir }}/images"
+    - "{{ lf_src_dir }}"

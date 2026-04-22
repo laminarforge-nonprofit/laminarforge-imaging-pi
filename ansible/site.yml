@@ -1,0 +1,25 @@
+---
+# Fleet-scale alternative to bootstrap.sh. Run against inventory of Pis:
+#   ansible-playbook -i inventory.ini ansible/site.yml
+#
+# Expects the repo to already be cloned to ~/laminarforge-imaging-pi on
+# each host, or use ansible.builtin.git to clone it in a pre-role.
+
+- name: Provision LaminarForge imaging Pi
+  hosts: imaging_pis
+  become: true
+  gather_facts: true
+  vars:
+    lf_user: "{{ ansible_user | default('pi') }}"
+    lf_venv: /opt/laminarforge/venv
+    lf_src_dir: /opt/laminarforge/src
+    lf_config_dir: /etc/laminarforge
+    lf_data_dir: /var/lib/laminarforge
+    lf_hostname_prefix: laminarforge-imaging
+    tailscale_auth_key: "{{ lookup('env', 'TAILSCALE_AUTH_KEY') }}"
+
+  roles:
+    - base
+    - tailscale
+    - docker
+    - imaging

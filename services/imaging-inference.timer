@@ -1,0 +1,16 @@
+[Unit]
+Description=Nightly trigger for imaging-inference.service
+Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+
+[Timer]
+Unit=imaging-inference.service
+# Mon-Sun 02:00 local time
+OnCalendar=Mon..Sun 02:00
+# If the Pi was off at 02:00, fire on next boot
+Persistent=true
+# Add up to 15 minutes of jitter to avoid thundering herd across a fleet
+RandomizedDelaySec=15min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

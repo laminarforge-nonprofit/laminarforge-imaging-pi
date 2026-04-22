@@ -1,0 +1,38 @@
+# Optional docker-compose alternative to the systemd deployment.
+# Uses the pre-built imaging-ml container for both capture and inference.
+# Prefer the bare-metal systemd path for the capture daemon (it needs direct
+# access to /dev/video0 and libcamera, which is cleaner outside Docker on
+# Bookworm). Compose is included for parity and for the imaging-ml side.
+
+services:
+  imaging-capture:
+    image: ghcr.io/laminarforge-nonprofit/imaging-ml:latest
+    container_name: laminarforge-imaging-capture
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /var/lib/laminarforge:/var/lib/laminarforge
+      - /etc/laminarforge:/etc/laminarforge:ro
+      - /run/laminarforge:/run/laminarforge
+      - /dev:/dev
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/media0:/dev/media0
+    environment:
+      LF_CONFIG: /etc/laminarforge/config.yml
+    command: ["capture", "--config", "/etc/laminarforge/config.yml"]
+
+  imaging-health:
+    image: ghcr.io/laminarforge-nonprofit/imaging-ml:latest
+    container_name: laminarforge-imaging-health
+    restart: unless-stopped
+    ports:
+      - "8889:8889"
+    volumes:
+      - /var/lib/laminarforge:/var/lib/laminarforge:ro
+      - /etc/laminarforge:/etc/laminarforge:ro
+      - /run/laminarforge:/run/laminarforge:ro
+    environment:
+      LF_CONFIG: /etc/laminarforge/config.yml
+    command: ["health", "--config", "/etc/laminarforge/config.yml"]

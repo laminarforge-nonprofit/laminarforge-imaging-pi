@@ -1,0 +1,56 @@
+# /etc/laminarforge/config.yml — example.
+# Copy to /etc/laminarforge/config.yml and edit with real credentials.
+# Mode should be 640, owner root, group root (services read it as LF_USER
+# but we allow root-read only for secrets).
+
+mqtt:
+  host: 100.119.87.128
+  port: 1883
+  # Username must exist in the Mosquitto passwd/ACL on the Mac Mini
+  # (see artifact A-BCBDCDC3). Add 'lf-imaging' to the broker before
+  # starting services on the Pi.
+  username: lf-imaging
+  password: CHANGE_ME
+  client_id: laminarforge-imaging-pi
+  keepalive_sec: 30
+  # Topic we subscribe to for "gantry moved to chip X" events
+  subscribe_topic: gantry/position
+  # Topic we publish to after each successful frame capture
+  publish_topic: imaging/new-frame
+  # QoS level for pub/sub; 1 = at-least-once
+  qos: 1
+
+camera:
+  # 'picamera2' uses the Pi HQ CSI-2 camera.
+  # 'basler'    uses USB3 Basler daA1920-30um (production).
+  # 'mock'      uses a deterministic generated frame (CI/smoke test).
+  driver: picamera2
+  still_width: 4056
+  still_height: 3040
+  # Exposure in microseconds (500 ms default for LAMP colorimetric)
+  exposure_us: 500000
+  # Analog gain (1.0 = unity); picamera2 maps to IMX477 analogue gain
+  gain: 1.0
+  # If true, save 16-bit raw TIFF; if false, save 8-bit RGB TIFF
+  raw_tiff: true
+  # Flip-mount control (if fluorescence filter is needed); "none" skips
+  filter_flip: none
+
+storage:
+  image_root: /var/lib/laminarforge/images
+  manifest_db: /var/lib/laminarforge/manifest.db
+  # When disk exceeds this %, rotate oldest frames to S3 and delete locally
+  max_disk_pct: 80
+  # S3 bucket for warm storage (7-year retention, Intelligent-Tiering)
+  s3_bucket: laminarforge-chipfarm-images
+  s3_prefix: imaging/
+  # AWS CLI profile name in ~/.aws/credentials on the Pi
+  aws_profile: laminarforge-dev
+
+health:
+  # Listen on all interfaces so tailnet peers can curl the /health endpoint
+  listen_host: 0.0.0.0
+  listen_port: 8889
+
+logging:
+  level: INFO  # DEBUG | INFO | WARNING | ERROR

@@ -1,0 +1,6 @@
+---
+lf_user: pi
+lf_venv: /opt/laminarforge/venv
+lf_src_dir: /opt/laminarforge/src
+lf_config_dir: /etc/laminarforge
+lf_data_dir: /var/lib/laminarforge

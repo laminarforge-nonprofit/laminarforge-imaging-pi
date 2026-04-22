@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck bootstrap.sh
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: "."
+          ignore_paths: "ansible services src"
+
+      - name: yamllint
+        uses: ibiqlik/action-yamllint@v3
+        with:
+          config_data: |
+            extends: default
+            rules:
+              line-length: disable
+              document-start: disable
+              truthy:
+                check-keys: false
+
+      - name: ansible-lint
+        uses: ansible/ansible-lint@main
+        with:
+          working_directory: ansible
+
+  systemd:
+    name: systemd-analyze verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install systemd
+        run: sudo apt-get update && sudo apt-get install -y systemd
+      - name: Render + verify units
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/units
+          for unit in services/*.service services/*.timer; do
+            sed \
+              -e 's/@LF_USER@/pi/g' \
+              -e 's|@LF_VENV@|/opt/laminarforge/venv|g' \
+              -e 's|@LF_SRC_DIR@|/opt/laminarforge/src|g' \
+              -e 's|@LF_CONFIG_DIR@|/etc/laminarforge|g' \
+              "$unit" > "/tmp/units/$(basename "$unit")"
+          done
+          systemd-analyze verify \
+            /tmp/units/imaging-capture.service \
+            /tmp/units/imaging-health.service \
+            /tmp/units/imaging-inference.service \
+            /tmp/units/imaging-inference.timer
+
+  python:
+    name: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            'paho-mqtt>=2.0' \
+            numpy pyyaml tifffile flask \
+            pytest pytest-mock
+      - name: Compile check
+        run: python -m py_compile src/*.py
+      - name: Run tests
+        run: |
+          if [ -d tests ]; then
+            pytest -q
+          else
+            echo "No tests/ directory yet — skipping pytest"
+          fi

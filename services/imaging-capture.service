@@ -1,0 +1,43 @@
+[Unit]
+Description=LaminarForge imaging capture daemon (MQTT-driven picamera2)
+Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@LF_USER@
+Group=@LF_USER@
+Environment=LF_CONFIG=@LF_CONFIG_DIR@/config.yml
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@LF_VENV@/bin/python @LF_SRC_DIR@/imaging_capture.py --config @LF_CONFIG_DIR@/config.yml
+
+# Restart policy
+Restart=always
+RestartSec=5
+StartLimitBurst=10
+StartLimitIntervalSec=600
+
+# Filesystem hardening (relaxed for /var/lib writes + /dev/video0 access)
+StateDirectory=laminarforge
+RuntimeDirectory=laminarforge
+RuntimeDirectoryMode=0755
+ReadWritePaths=/var/lib/laminarforge /run/laminarforge /tmp
+# Allow camera + video4linux + libcamera ipc
+DeviceAllow=/dev/video0 rw
+DeviceAllow=/dev/video1 rw
+DeviceAllow=/dev/media0 rw
+SupplementaryGroups=video render
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=imaging-capture
+
+# Resource limits
+TasksMax=256
+MemoryHigh=1G
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target
