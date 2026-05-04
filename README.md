@@ -17,7 +17,7 @@ Imaging System Architecture spec) for ticket T-FB0E1362.
 | 1 | Pi 5 27 W USB-C PSU | Official PSU required for PCIe power budget |
 | 1 | Pimoroni NVMe Base / Pineberry HAT top | PCIe Gen3 x1, 1 TB NVMe SSD |
 | 1 | Samsung 980 1 TB NVMe (or equivalent) | Image hot storage; 30-day retention |
-| 1 | Raspberry Pi HQ Camera (IMX477) | Backup / development optic |
+| 1 | Raspberry Pi HQ Camera (IMX477) | Backup / bench optic |
 | 1 | Basler daA1920-30um over USB3 | Production optic (mono, colorimetric) |
 | 1 | Cat6 Ethernet cable to lab switch | Tailscale fallback / wired reliability |
 | 1 | 16 mm IP65 cable gland | For chamber wall pass-through |
@@ -29,7 +29,7 @@ Imaging System Architecture spec) for ticket T-FB0E1362.
 - SSH enabled (either imager "advanced options" or `touch /boot/ssh`)
 - A **Tailscale auth key** with tag `tag:imaging-pi` pre-approved
 - Network access to the MQTT broker on the Mac Mini (`100.119.87.128:1883`)
-- An AWS profile named `laminarforge-dev` provisioned on the Pi (for S3 rotation)
+- An AWS profile named `laminarforge` provisioned on the Pi (for S3 rotation)
 
 ## Installation
 
@@ -79,7 +79,7 @@ storage:
   max_disk_pct: 80
   s3_bucket: laminarforge-chipfarm-images
   s3_prefix: imaging/
-  aws_profile: laminarforge-dev
+  aws_profile: laminarforge
 
 health:
   listen_host: 0.0.0.0

@@ -45,7 +45,7 @@ storage:
   s3_bucket: laminarforge-chipfarm-images
   s3_prefix: imaging/
   # AWS CLI profile name in ~/.aws/credentials on the Pi
-  aws_profile: laminarforge-dev
+  aws_profile: laminarforge
 
 health:
   # Listen on all interfaces so tailnet peers can curl the /health endpoint
