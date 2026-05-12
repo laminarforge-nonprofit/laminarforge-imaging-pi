@@ -1,6 +1,6 @@
 [Unit]
 Description=LaminarForge imaging health + /metrics HTTP server (:8889)
-Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+Documentation=https://github.com/laminarforge/laminarforge-imaging-pi
 After=network-online.target imaging-capture.service
 Wants=network-online.target
 

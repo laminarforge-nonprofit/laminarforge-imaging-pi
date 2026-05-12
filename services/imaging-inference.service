@@ -1,6 +1,6 @@
 [Unit]
 Description=LaminarForge nightly ML inference run (pulls latest imaging-ml container)
-Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+Documentation=https://github.com/laminarforge/laminarforge-imaging-pi
 Wants=network-online.target docker.service
 After=network-online.target docker.service
 
@@ -11,13 +11,13 @@ Group=@LF_USER@
 TimeoutStartSec=3h
 
 # Pull latest image, then run. `docker run --rm` cleans up after.
-ExecStartPre=/usr/bin/docker pull ghcr.io/laminarforge-nonprofit/imaging-ml:latest
+ExecStartPre=/usr/bin/docker pull ghcr.io/laminarforge/imaging-ml:latest
 ExecStart=/usr/bin/docker run --rm \
     --name imaging-ml-nightly \
     -v /var/lib/laminarforge:/var/lib/laminarforge \
     -v @LF_CONFIG_DIR@:/etc/laminarforge:ro \
     --env LF_CONFIG=/etc/laminarforge/config.yml \
-    ghcr.io/laminarforge-nonprofit/imaging-ml:latest \
+    ghcr.io/laminarforge/imaging-ml:latest \
     process --manifest /var/lib/laminarforge/manifest.db \
             --images  /var/lib/laminarforge/images
 

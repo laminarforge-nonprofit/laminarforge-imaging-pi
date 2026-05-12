@@ -1,6 +1,6 @@
 [Unit]
 Description=LaminarForge imaging capture daemon (MQTT-driven picamera2)
-Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+Documentation=https://github.com/laminarforge/laminarforge-imaging-pi
 After=network-online.target tailscaled.service
 Wants=network-online.target
 

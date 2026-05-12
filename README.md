@@ -38,7 +38,7 @@ Imaging System Architecture spec) for ticket T-FB0E1362.
 ssh pi@<local-ip>
 
 # 2. Clone this repo
-git clone https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi.git
+git clone https://github.com/laminarforge/laminarforge-imaging-pi.git
 cd laminarforge-imaging-pi
 
 # 3. Export the Tailscale auth key (one-time, ephemeral key preferred)
@@ -134,7 +134,7 @@ for security patches only. Kernel upgrades still require an operator reboot
 (we do not want surprise reboots during a 96-hour kinetic run).
 
 For the ML container, the `imaging-inference.timer` pulls
-`ghcr.io/laminarforge-nonprofit/imaging-ml:latest` before each nightly run.
+`ghcr.io/laminarforge/imaging-ml:latest` before each nightly run.
 
 ## Disaster recovery: rebuild a Pi from scratch in 30 minutes
 

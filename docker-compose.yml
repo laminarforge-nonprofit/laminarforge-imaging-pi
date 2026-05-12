@@ -6,7 +6,7 @@
 
 services:
   imaging-capture:
-    image: ghcr.io/laminarforge-nonprofit/imaging-ml:latest
+    image: ghcr.io/laminarforge/imaging-ml:latest
     container_name: laminarforge-imaging-capture
     restart: unless-stopped
     network_mode: host
@@ -24,7 +24,7 @@ services:
     command: ["capture", "--config", "/etc/laminarforge/config.yml"]
 
   imaging-health:
-    image: ghcr.io/laminarforge-nonprofit/imaging-ml:latest
+    image: ghcr.io/laminarforge/imaging-ml:latest
     container_name: laminarforge-imaging-health
     restart: unless-stopped
     ports:

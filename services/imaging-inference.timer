@@ -1,6 +1,6 @@
 [Unit]
 Description=Nightly trigger for imaging-inference.service
-Documentation=https://github.com/laminarforge-nonprofit/laminarforge-imaging-pi
+Documentation=https://github.com/laminarforge/laminarforge-imaging-pi
 
 [Timer]
 Unit=imaging-inference.service
