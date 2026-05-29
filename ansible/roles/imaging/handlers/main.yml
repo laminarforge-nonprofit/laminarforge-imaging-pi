@@ -1,9 +1,9 @@
 ---
-- name: daemon-reload
+- name: Reload systemd daemon
   ansible.builtin.systemd:
     daemon_reload: true
 
-- name: restart imaging services
+- name: Restart imaging services
   ansible.builtin.systemd:
     name: "{{ item }}"
     state: restarted

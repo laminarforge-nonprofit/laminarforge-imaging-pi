@@ -45,11 +45,14 @@ jobs:
       - name: Render + verify units
         run: |
           set -euxo pipefail
+          ci_venv=/tmp/laminarforge-ci-venv
+          mkdir -p "$ci_venv/bin"
+          ln -sf "$(command -v python3)" "$ci_venv/bin/python"
           mkdir -p /tmp/units
           for unit in services/*.service services/*.timer; do
             sed \
               -e 's/@LF_USER@/pi/g' \
-              -e 's|@LF_VENV@|/opt/laminarforge/venv|g' \
+              -e "s|@LF_VENV@|$ci_venv|g" \
               -e 's|@LF_SRC_DIR@|/opt/laminarforge/src|g' \
               -e 's|@LF_CONFIG_DIR@|/etc/laminarforge|g' \
               "$unit" > "/tmp/units/$(basename "$unit")"

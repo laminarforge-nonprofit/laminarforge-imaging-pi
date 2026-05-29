@@ -41,7 +41,7 @@
   loop:
     - imaging_capture.py
     - imaging_health.py
-  notify: restart imaging services
+  notify: Restart imaging services
 
 - name: Deploy systemd units
   ansible.builtin.template:
@@ -54,7 +54,7 @@
     - imaging-inference.service
     - imaging-inference.timer
   when: false   # Templates not shipped yet; use bootstrap.sh substitution
-  notify: daemon-reload
+  notify: Reload systemd daemon
 
 - name: Enable + start services (bootstrap.sh handles the unit rendering)
   ansible.builtin.systemd:

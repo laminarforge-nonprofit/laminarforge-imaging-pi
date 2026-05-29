@@ -4,8 +4,15 @@
     path: /usr/bin/tailscale
   register: tailscale_binary
 
+- name: Download tailscale installer
+  ansible.builtin.get_url:
+    url: https://tailscale.com/install.sh
+    dest: /tmp/tailscale-install.sh
+    mode: "0755"
+  when: not tailscale_binary.stat.exists
+
 - name: Install tailscale
-  ansible.builtin.shell: curl -fsSL https://tailscale.com/install.sh | sh
+  ansible.builtin.command: /tmp/tailscale-install.sh
   args:
     creates: /usr/bin/tailscale
   when: not tailscale_binary.stat.exists
@@ -25,4 +32,7 @@
     --accept-routes
   when:
     - tailscale_auth_key | length > 0
-    - ts_status.rc != 0 or '"BackendState": "NeedsLogin"' in ts_status.stdout
+    - >-
+      ts_status.rc != 0 or
+      '"BackendState": "NeedsLogin"' in ts_status.stdout
+  changed_when: true

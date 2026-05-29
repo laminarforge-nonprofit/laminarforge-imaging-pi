@@ -12,7 +12,7 @@
     enabled: true
     state: started
 
-- name: Ensure {{ lf_user }} is in docker group
+- name: Ensure imaging user is in docker group
   ansible.builtin.user:
     name: "{{ lf_user }}"
     groups: docker

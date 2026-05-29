@@ -3,6 +3,8 @@ Description=LaminarForge imaging health + /metrics HTTP server (:8889)
 Documentation=https://github.com/laminarforge/laminarforge-imaging-pi
 After=network-online.target imaging-capture.service
 Wants=network-online.target
+StartLimitBurst=10
+StartLimitIntervalSec=600
 
 [Service]
 Type=simple
@@ -14,8 +16,6 @@ ExecStart=@LF_VENV@/bin/python @LF_SRC_DIR@/imaging_health.py --config @LF_CONFI
 
 Restart=always
 RestartSec=5
-StartLimitBurst=10
-StartLimitIntervalSec=600
 
 # Read-only access to state dirs is enough
 RuntimeDirectory=laminarforge
