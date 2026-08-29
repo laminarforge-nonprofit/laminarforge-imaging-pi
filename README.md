@@ -224,5 +224,5 @@ laminarforge-imaging-pi/
 
 ## License
 
-Proprietary — LaminarForge nonprofit. See `LICENSE` if present; otherwise
+Proprietary — LaminarForge. See `LICENSE` if present; otherwise
 contact ops@laminarforge.org.
